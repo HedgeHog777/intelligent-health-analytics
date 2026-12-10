@@ -11,6 +11,10 @@ The project investigates how historical activity patterns and engineered time-de
 
 > This is a research and portfolio project, not a medical or diagnostic system.
 
+## Documentation
+
+- [System diagrams (Mermaid)](docs/diagrams.md) — use cases, high-level architecture, data pipeline, prediction sequence, and model artifact relationships.
+
 ## Project scope
 
 - Exploratory analysis and preprocessing of Fitbit activity data.
