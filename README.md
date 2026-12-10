@@ -15,6 +15,33 @@ The project investigates how historical activity patterns and engineered time-de
 
 - [System diagrams (Mermaid)](docs/diagrams.md) — use cases, high-level architecture, data pipeline, prediction sequence, and model artifact relationships.
 
+## Architecture overview
+
+The high-level flow separates the saved model artifacts from the application layer. The model and its metadata are loaded by the prediction workflow; the interface presents the resulting forecast and available historical comparisons.
+
+```mermaid
+flowchart LR
+    subgraph Artifacts["Final ML Artifacts"]
+        RF[("Random Forest Model<br/>random_forest_final.pkl")]
+        META[("Model Metadata<br/>model_metadata.json")]
+        DATA[("Prepared Features<br/>fitbit_modeling_features.csv")]
+        PREDS[("Saved Predictions<br/>prediction_results.csv")]
+    end
+
+    subgraph Application["Prediction & Presentation"]
+        ENGINE["Prediction Engine"]
+        DASH["Voilà Dashboard"]
+        UI(["User Interface"])
+    end
+
+    RF --> ENGINE
+    META -. "configuration / metrics" .-> ENGINE
+    DATA --> ENGINE
+    ENGINE --> DASH
+    PREDS --> DASH
+    DASH --> UI
+```
+
 ## Project scope
 
 - Exploratory analysis and preprocessing of Fitbit activity data.
